@@ -105,6 +105,11 @@ fun NotificationSettingsScreen(
             if (notificationsEnabled) StatusWorker.enqueue(context)
         }
 
+    val pushPermissionLauncher =
+        rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) {
+            notificationsEnabled = AppNotificationManager.notificationsEnabled(context)
+        }
+
     fun applyNotificationPrefs(
         status: Boolean,
         complete: Boolean,
@@ -129,6 +134,14 @@ fun NotificationSettingsScreen(
     }
 
     SettingsSubScreen(stringResource(CommonR.string.notifications_section_title), appNavigator) {
+        UnifiedPushSettings(notificationsEnabled) {
+            if (Build.VERSION.SDK_INT >= 33 && !AppNotificationManager.checkPermission(context)) {
+                pushPermissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
+            } else {
+                openAppNotificationSettings(context)
+            }
+        }
+        HorizontalDivider()
         if (notificationsBlocked) {
             NotificationsBlockedBanner(onOpenSettings = { openAppNotificationSettings(context) })
         }

@@ -1114,4 +1114,17 @@
     <string name="widget_updating">Updating widget</string>
     <string name="widget_pause_all">Pause all</string>
     <string name="widget_resume_all">Resume all</string>
+
+    <string name="push_label" translatable="false">UnifiedPush</string>
+    <string name="push_setup">Choose a distributor for encrypted events. Requires a compatible sender. Polling settings below are independent.</string>
+    <string name="push_missing">No UnifiedPush distributor found. Install and set up a distributor such as ntfy, then try again.</string>
+    <string name="push_registering">Waiting for registration…</string>
+    <string name="push_ready">Registered. Give the current subscription to your trusted sender.</string>
+    <string name="push_failed">Registration failed. Check your distributor and its connection.</string>
+    <string name="push_unavailable">Distributor temporarily unavailable</string>
+    <string name="push_vapid">This distributor requires a VAPID key. Switch off and register again with the sender’s public key.</string>
+    <string name="push_vapid_label">Sender’s VAPID public key (optional)</string>
+    <string name="push_copy">Copy Web Push subscription</string>
+    <string name="push_warning">This copies a private endpoint and authentication secret. Anyone with this information may send you notifications. Share it only with your trusted sender. Copy it again if the subscription changes.</string>
+    <string name="push_test">UnifiedPush test received</string>
 </resources>

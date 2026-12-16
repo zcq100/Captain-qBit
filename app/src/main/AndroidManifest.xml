@@ -25,6 +25,14 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.Qbit"
         tools:targetApi="33">
+        <service
+            android:name=".notifications.UnifiedPushService"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="org.unifiedpush.android.connector.PUSH_EVENT" />
+            </intent-filter>
+        </service>
+
         <profileable
             android:shell="true"
             tools:targetApi="33" />

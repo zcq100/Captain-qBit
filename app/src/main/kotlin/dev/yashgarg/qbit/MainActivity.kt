@@ -116,6 +116,11 @@ class MainActivity : AppCompatActivity() {
         WindowCompat.setDecorFitsSystemWindows(window, false)
         super.onCreate(savedInstanceState)
         val launchIntent = intent
+        if (savedInstanceState == null) {
+            lifecycleScope.launch(Dispatchers.IO) {
+                (application as QbitApplication).pushRegistration.refresh()
+            }
+        }
 
         if (savedInstanceState == null) appLockManager.onAppOpened()
         appLockManager.attach(this)

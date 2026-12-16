@@ -11,6 +11,7 @@ import dagger.hilt.android.HiltAndroidApp
 import dev.yashgarg.qbit.data.manager.AppLockManager
 import dev.yashgarg.qbit.data.models.AppPreferences
 import dev.yashgarg.qbit.notifications.AppNotificationManager
+import dev.yashgarg.qbit.notifications.PushRegistration
 import dev.yashgarg.qbit.utils.AppContextHolder
 import dev.yashgarg.qbit.utils.CrashHandler
 import dev.yashgarg.qbit.utils.LocalizedContext
@@ -20,6 +21,7 @@ import kotlinx.coroutines.runBlocking
 
 @HiltAndroidApp
 class QbitApplication : Application(), Configuration.Provider {
+    internal val pushRegistration by lazy { PushRegistration(this) }
 
     @Inject lateinit var workerFactory: HiltWorkerFactory
 

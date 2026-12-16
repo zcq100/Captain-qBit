@@ -25,6 +25,7 @@ uiautomator = "2.4.1"
 serialization = "1.13.0"
 
 [libraries]
+unifiedpush = "org.unifiedpush.android:connector:3.3.6"
 androidx-core-ktx = { module = "androidx.core:core-ktx", version.ref = "axCore" }
 androidx-activity = { module = "androidx.activity:activity-ktx", version.ref = "axActivity" }
 androidx-appcompat = { module = "androidx.appcompat:appcompat", version.ref = "axAppcompat" }
